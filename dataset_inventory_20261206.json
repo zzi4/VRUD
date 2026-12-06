@@ -1,0 +1,66 @@
+{
+  "description": "Four-site research inventory described in the current VRUD manuscript; access by application and release availability must be confirmed.",
+  "manuscript_snapshot": "2026-12-06",
+  "sites": [
+    {
+      "site": "A",
+      "city": "Shenzhen",
+      "province": "Guangdong",
+      "recordings": 41,
+      "hours": 2.41,
+      "all_tracks": 10716,
+      "tracks_at_least_2m": 6922,
+      "vru_tracks_at_least_2m": 5668
+    },
+    {
+      "site": "B",
+      "city": "Shenzhen",
+      "province": "Guangdong",
+      "recordings": 23,
+      "hours": 1.3,
+      "all_tracks": 4801,
+      "tracks_at_least_2m": 2312,
+      "vru_tracks_at_least_2m": 1930
+    },
+    {
+      "site": "C",
+      "city": "Changchun",
+      "province": "Jilin",
+      "recordings": 87,
+      "hours": 4.78,
+      "all_tracks": 42611,
+      "tracks_at_least_2m": 21320,
+      "vru_tracks_at_least_2m": 15106
+    },
+    {
+      "site": "D",
+      "city": "Shiyan",
+      "province": "Hubei",
+      "recordings": 71,
+      "hours": 4.4,
+      "all_tracks": 33382,
+      "tracks_at_least_2m": 22689,
+      "vru_tracks_at_least_2m": 19909
+    }
+  ],
+  "total": {
+    "recordings": 222,
+    "hours": 12.9,
+    "all_tracks": 91510,
+    "tracks_at_least_2m": 53243,
+    "vru_tracks_at_least_2m": 42613,
+    "motor_vehicle_tracks_at_least_2m": 10630,
+    "vru_share_percent_at_least_2m": 80.03
+  },
+  "scenario_inventory": {
+    "continuous_motor_vehicle_episodes": 10636,
+    "episodes_with_interaction_events": 9870,
+    "interaction_events": 186073,
+    "qualifying_episodes": 9589,
+    "combination_intervals": 267777,
+    "distinct_combinations": 1285
+  },
+  "identity_scope": "recording-local",
+  "access": "by application; team confirms availability and components",
+  "source": "Current manuscript and releases/VRUD_TRC_4sites_20261203/data/paper/section_03_04_vrud_inventory.csv"
+}

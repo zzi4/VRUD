@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>VRUD: A Drone Dataset for Complex Vehicle-VRU Interactions within Mixed Traffic</title>
+    <title>VRUD: Naturalistic Vehicle–VRU Interactions in Space-Constrained Mixed Traffic</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&amp;family=Source+Sans+3:wght@300;400;500;600;700&amp;display=swap" rel="stylesheet">
@@ -404,6 +404,22 @@
             .container { padding: 0 1rem; }
             section { padding: 2rem 0; }
         }
+        .page-nav { position: sticky; top: 0; z-index: 10; background: rgba(15, 20, 25, .96); border-bottom: 1px solid var(--border); backdrop-filter: blur(12px); }
+        .page-nav-inner { max-width: 1100px; margin: 0 auto; display: flex; gap: 1.5rem; padding: .85rem 2rem; overflow-x: auto; scrollbar-width: thin; }
+        .page-nav a { color: #c7d5e2; font-size: .9rem; white-space: nowrap; text-decoration: none; }
+        .page-nav a:hover, .page-nav a:focus-visible { color: #fff; text-decoration: underline; text-underline-offset: .3em; }
+        section[id] { scroll-margin-top: 5rem; }
+        .site-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .site-grid .figure { margin: 0; }
+        .site-grid img { display: block; width: 100%; }
+        .figure.feature-figure { max-width: 880px; margin-left: auto; margin-right: auto; }
+        .figure.feature-figure img { display: block; width: 100%; }
+        .figure-label { display: block; color: #1873ba; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; font-size: .75rem; margin-bottom: .35rem; }
+        @media (max-width: 600px) {
+            .page-nav-inner { padding: .75rem 1rem; gap: 1.1rem; }
+            .site-grid { grid-template-columns: 1fr; }
+            .figure { padding: .8rem; margin: 1.75rem 0; }
+        }
         .figure .figure-caption { color: #475569; }
         .table-scroll { overflow-x: auto; }
         a { color: var(--accent); }
@@ -411,10 +427,10 @@
 </head>
 <body>
     <header class="hero">
-        <h1>VRUD: A Drone Dataset for Complex Vehicle-VRU Interactions within Mixed Traffic</h1>
-        <p class="subtitle">Vehicle–Vulnerable Road User Interaction Dataset · Three urban mixed-traffic sites</p>
+        <h1>VRUD: Naturalistic Vehicle–VRU Interactions in Space-Constrained Mixed Traffic</h1>
+        <p class="subtitle">Vehicle–Vulnerable Road User Interaction Dataset · Four urban mixed-traffic sites</p>
         <div class="hero-video">
-            <video controls playsinline preload="auto" muted loop autoplay poster="img/trajectory_visu/frame.jpg">
+            <video controls playsinline preload="metadata" muted loop autoplay poster="img/trajectory_visu/frame.jpg">
                 <source src="video/visu1_web.mp4" type="video/mp4">
                 Your browser does not support the video tag.
             </video>
@@ -422,102 +438,98 @@
         <a href="https://github.com/zzi4/VRUD" class="badge">📦 View Dataset on GitHub</a>
     </header>
 
+    <nav class="page-nav" aria-label="Page sections">
+        <div class="page-nav-inner"><a href="#overview">Overview</a><a href="#inventory">Dataset</a><a href="#sites">Sites</a><a href="#trajectory-coverage">Trajectory coverage</a><a href="#scenarios">Scenarios</a><a href="#forecasting">Forecasting</a><a href="#driving-evaluation">Driving evaluation</a><a href="#data-access">Data access</a></div>
+    </nav>
     <main class="container">
         <section id="overview">
             <h2>Manuscript Overview</h2>
-            <div class="tip-box"><strong>Research inventory · 10 November 2026.</strong> The statistics below describe the three-site manuscript analysis. Dataset access is by application; the version and included resources supplied for a request are confirmed separately. This page does not distribute raw trajectories.</div>
-            <div class="abstract"><p>Automated driving in dense mixed traffic requires anticipating interactions between motor vehicles and heterogeneous vulnerable road users (VRUs) sharing limited road space. Uneven trajectory-data coverage of narrow streets and roadside activity restricts the development and evaluation of models for these environments. We present VRUD, a drone-based dataset collected at three urban mixed-traffic sites, comprising 8.50 hours, 30,554 retained trajectories, and seven road-user categories. VRUs constitute 74.40% of its retained trajectory inventory. Encounters are organized around a selected motor vehicle, preserving surrounding participants and their successive or concurrent behavior relations. Complementary spatial and temporal safety-surrogate measures characterize behavior- and participant-dependent interaction conditions. Forecasting experiments highlight the value of representative mixed-traffic training data and surrounding trajectories, while behavior-conditioned evaluation exposes differences hidden by aggregate errors. Together, the trajectory resource, interaction profiles, and forecasting benchmark support the study of heterogeneous mixed traffic and the selection of test conditions through behavioral coverage and safety criticality. VRUD can support research on interaction-aware prediction, cross-domain generalization, and scenario mining and generation for automated-driving evaluation. Dataset access requests: https://zzi4.github.io/VRUD/.</p></div>
-            <div class="keywords"><span class="keyword">Mixed traffic</span><span class="keyword">Vulnerable road users</span><span class="keyword">Behavior-conditioned analysis</span><span class="keyword">Trajectory prediction</span></div>
+            <div class="tip-box"><strong>Four-site research inventory · 6 December 2026.</strong> This page summarizes the current manuscript. Access is by application; the research team confirms the version and components available for each request. This page does not distribute raw trajectories.</div>
+            <div class="abstract"><p>Space-constrained urban mixed traffic challenges automated vehicles with pedestrians, riders, and limited visibility. We present VRUD, a drone-based naturalistic driving trajectory dataset (DNDTD) of 91,510 trajectories across seven road-user classes at four urban sites in China. VRUD links manually reviewed trajectories, road maps, concurrent ego-centered interactions, and modeled visibility. In six instrumented-car trials, the mean per-trial planar position root mean square error after spatial and temporal alignment was 0.114 m. VRUD provides more encounters with many moving vulnerable road users and limited modeled visibility than SinD or INTERACTION. Trajectron++ and HiVT-64 trained on either external dataset made larger vehicle-forecast errors on held-out VRUD recordings than on their source test sets. With fixed training size, using VRUD for 20% instead of additional base-source data reduced two-second best-of-six average displacement error (minADE@6) on held-out VRUD recordings by 43.0–86.8% across four model–dataset comparisons. In 175 crossing replays with current geometric visibility, the Intelligent Driver Model (IDM) and PDM-Closed both cleared before first contact in 63.6% of clear-approach windows and 27.7% of occupied-approach windows.</p></div>
+            <div class="keywords"><span class="keyword">Mixed traffic</span><span class="keyword">Vulnerable road users</span><span class="keyword">Interaction scenarios</span><span class="keyword">Modeled visibility</span><span class="keyword">Trajectory prediction</span></div>
         </section>
         <section>
             <h2>Authors</h2>
-            <div class="authors"><span class="author">Ziyu Wang</span><span class="author">Hongrui Kou</span><span class="author">Cheng Wang</span><span class="author">Ruochen Li</span><span class="author">Hubert P. H. Shum</span><span class="author">Amir Atapour-Abarghouei</span><span class="author">Yuxin Zhang (Corresponding)</span></div>
-            <p><small>Jilin University · Heriot-Watt University · Durham University · DRIVEResearch</small></p>
+            <p>Authors of the current manuscript:</p>
+            <div class="authors"><span class="author">Ziyu Wang</span><span class="author">Yansong Chen</span><span class="author">Zhenyan Huang</span><span class="author">Cheng Wang</span><span class="author">Hubert P. H. Shum</span><span class="author">Pan Li</span><span class="author">Yuxin Zhang (Corresponding)</span></div>
+            <p><small>Jilin University · Heriot-Watt University · Durham University · Tongji University · DRIVEResearch</small></p>
         </section>
-        <section>
+        <section id="inventory">
             <h2>Dataset Inventory</h2>
             <div class="stats-grid">
-                <div class="stat-card"><div class="number">8.50 h</div><div class="label">Recording exposure</div></div>
-                <div class="stat-card"><div class="number">151</div><div class="label">Recordings across 3 sites</div></div>
-                <div class="stat-card"><div class="number">30,554</div><div class="label">Retained trajectory instances</div></div>
-                <div class="stat-card"><div class="number">22,733</div><div class="label">VRU trajectories</div></div>
-                <div class="stat-card"><div class="number">7,821</div><div class="label">Car, truck and bus trajectories</div></div>
-                <div class="stat-card"><div class="number">74.40%</div><div class="label">VRU share of retained inventory</div></div>
+                <div class="stat-card"><div class="number">12.90 h</div><div class="label">Recording duration</div></div>
+                <div class="stat-card"><div class="number">222</div><div class="label">Recordings across four sites</div></div>
+                <div class="stat-card"><div class="number">91,510</div><div class="label">All trajectories</div></div>
+                <div class="stat-card"><div class="number">53,243</div><div class="label">Trajectories traveling at least 2 m</div></div>
+                <div class="stat-card"><div class="number">42,613</div><div class="label">VRU trajectories traveling at least 2 m</div></div>
+                <div class="stat-card"><div class="number">80.03%</div><div class="label">VRU share among trajectories traveling at least 2 m</div></div>
             </div>
-            <p>Seven categories distinguish cars, trucks, buses, pedestrians, bicycles, tricycles, and motorcycles. Inventory trajectories satisfy a rounded recorded travel-distance threshold of at least 2.00 m. Identities are local to each recording; repeated appearances across recordings are not deduplicated people. Motion and eligibility rules for behavior analysis and forecasting are defined separately.</p>
-            <div class="figure"><img src="img/trajectory_visu/frame.jpg" alt="Recorded road users with category-colored boxes and trajectories"><p class="figure-caption">Example observations from VRUD. Colors identify participant categories and their recorded paths.</p></div>
+            <p>Seven categories distinguish cars, trucks, buses, pedestrians, bicycles, tricycles, and motorcycles. The full inventory includes stationary and moving participants. The 2 m travel threshold is used for the moving-trajectory comparison: it retains 42,613 VRUs and 10,630 motor vehicles. Trajectory identities are local to each recording, so repeated appearances across recordings are not deduplicated people. Other analyses use their own eligibility criteria.</p>
+            <div class="figure"><a href="img/manuscript_20261206/11_overview_panel_type.png"><img src="img/manuscript_20261206/11_overview_panel_type.png" alt="Road-user composition in VRUD and comparison datasets, and across the four VRUD sites" loading="lazy"></a><p class="figure-caption">Road-user composition for trajectories traveling at least 2 m. Counts are recording-local for VRUD and SinD and case-local for INTERACTION. Open the image for the full-resolution figure.</p></div>
         </section>
-        <section>
+        <section id="sites">
             <h2>Collection Sites</h2>
-            <p>VRUD covers a residential intersection (Site A), a residential street (Site B), and a mixed-use junction and adjoining streets with marked pedestrian crossings and roadside parking (Site C). Sites A and B are in Shenzhen, Guangdong, China; Site C is in Changchun, Jilin, China. Residential entrances, storefronts, and roadside activity create settings in which motor vehicles and VRUs share limited road space. All three sites use <strong>4K resolution, an 80 m flight altitude, and a nominal frame rate of 30 fps</strong>.</p>
-            <div class="figure-row">
-                <div class="figure"><img src="img/trajectory_visu/29s_frame.jpg" alt="Site A residential intersection in Shenzhen, Guangdong, China"><p class="figure-caption">Site A: residential intersection in Shenzhen, Guangdong, China. 41 recordings, 2.41 h.</p></div>
-                <div class="figure"><img src="img/trajectory_visu/78s_frame.jpg" alt="Site B residential street in Shenzhen, Guangdong, China"><p class="figure-caption">Site B: residential street in Shenzhen, Guangdong, China. 23 recordings, 1.30 h.</p></div>
-                <div class="figure"><img src="img/manuscript_20261110/site_c.png" alt="Site C mixed-use junction in Changchun, Jilin, China" loading="lazy"><p class="figure-caption">Site C: mixed-use junction and adjoining streets in Changchun, Jilin, China. 87 recordings, 4.78 h.</p></div>
+            <p>Sites A and B are in Shenzhen, Guangdong; Site C is in Changchun, Jilin; and Site D is in Shiyan, Hubei, China. Entrances, storefronts and roadside parking create settings where motor vehicles and vulnerable road users share limited space. Recordings were collected at approximately 80 m altitude, 3840 × 2160 resolution and 30 frames per second.</p>
+            <div class="figure-row site-grid">
+                <div class="figure"><img src="img/manuscript_20261206/02_asset02.png" alt="Site A residential intersection" loading="lazy"><p class="figure-caption">Site A · Residential intersection · Shenzhen<br>41 recordings · 2.41 h</p></div>
+                <div class="figure"><img src="img/manuscript_20261206/03_asset03.png" alt="Site B residential street" loading="lazy"><p class="figure-caption">Site B · Residential street · Shenzhen<br>23 recordings · 1.30 h</p></div>
+                <div class="figure"><img src="img/manuscript_20261206/04_asset04.png" alt="Site C mixed-use junction and adjoining streets" loading="lazy"><p class="figure-caption">Site C · Mixed-use junction · Changchun<br>87 recordings · 4.78 h</p></div>
+                <div class="figure"><img src="img/manuscript_20261206/05_asset05.png" alt="Site D residential and commercial street" loading="lazy"><p class="figure-caption">Site D · Residential and commercial street · Shiyan<br>71 recordings · 4.40 h</p></div>
             </div>
-            <p>Sites A and B include morning and evening acquisition periods. Site C covers morning and afternoon periods on October 13, 14, 16, and 17, 2026. All 87 available recordings from those four dates are included, bringing the three-site inventory to 151 recordings and 8.50 h. Registered OpenDRIVE maps connect the trajectories and road semantics at all three sites.</p>
+            <p>Registered road maps provide a common site-local frame for the trajectories. Site C covers four acquisition dates; Site D includes recordings selected across four dates and multiple times of day.</p>
         </section>
-        <section>
-            <h2>Behavior-Based Organization</h2>
-            <p>Relative motion, the spatial ordering of oriented road-user boxes, and registered map semantics organize behavior intervals. Each scenario is centered on a selected car, truck, or bus ego and retains multiple surrounding participants and their successive or concurrent relations. Pairwise relations supply the basic units for behavior annotation and safety-surrogate analysis within that shared scene.</p>
-            <p>The shared vocabulary comprises <strong>13 behavior types</strong>: following a leader, approaching a moving leader, approaching a stopped target, crossing, opposing approach, completed opposing passage, side neighbor, ego passing, ego being passed, corridor entry, corridor exit, route joining context, and route leaving context. Crossing has one behavior definition for pedestrians, bicycles, tricycles, and motorcycles; participant category is analyzed separately.</p>
-            <p>All 151 recordings have been processed. The primary sustained-motion cohort contains <strong>14,105 directed-pair–behavior intervals involving 10,264 recording-local ego–VRU pairs</strong>. Both actors must each have at least one continuous second at recorded speed of 0.5 m/s or higher somewhere in their observed tracks; temporary stops remain. Intervals may overlap across behavior types and process views.</p>
-            <p>The scene index contains <strong>5,513 selected-ego scenes</strong>, including 4,084 with multiple related targets over the scene and 3,032 with at least two targets interacting concurrently. Surrounding targets can include VRUs and other motor vehicles. These scene counts differ from directed-pair behavior counts.</p>
+        <section id="trajectory-coverage">
+            <h2>Trajectory Coverage Across Four Sites</h2>
+            <p>Selected, manually reviewed trajectories illustrate how motor vehicles and VRUs use space across the four collection sites. The left column shows motor vehicles; the right column shows pedestrians and riders.</p>
+            <div class="figure feature-figure"><a href="img/manuscript_20261206/08b_four_site_panel_type.png"><img src="img/manuscript_20261206/08b_four_site_panel_type.png" alt="Selected trajectories of motor vehicles and vulnerable road users across the four VRUD sites" loading="lazy"></a><p class="figure-caption"><span class="figure-label">Figure 5 · Manuscript</span>Selected trajectories overlaid on registered reference images. Blue denotes cars, trucks and two engineering vehicles; magenta denotes buses; red denotes pedestrians; and green denotes bicycles, tricycles and motorcycles. Displayed tracks have at least 10 m of cumulative observed distance. Bus trajectories are not shown for Site C. Select the figure to view it at full resolution.</p></div>
         </section>
-        <section>
-            <h2>Behavior-Conditioned Interaction Profiles</h2>
-            <p>Observed box clearance, constant-velocity body-contact TTC, exposure, conflict-area PET, and applicable longitudinal measures describe complementary spatial and temporal characteristics. The default TTC horizon is 5 s; initial model overlap is kept separate from future model contact.</p>
-            <div class="figure"><a href="img/manuscript_20261110/interaction_profiles.png"><img src="img/manuscript_20261110/interaction_profiles.png" alt="Behavior- and VRU-conditioned clearance, TTC, braking and timing distributions for the updated three-site inventory" loading="lazy"></a><p class="figure-caption">Seven behavior types with at least 200 primary intervals cover 13,717 of the 14,105 intervals (97.25%). Within each behavior–VRU–metric cell, a distribution is shown with at least 30 valid observations from at least five recordings; other cells retain their support counts. The four blocks follow manuscript subfigures (a)–(d). Open the image for full-resolution inspection.</p></div>
-            <p>Pedestrian participation extends beyond crossing to side coexistence, completed opposing passage, and ego passing. Tricycles and motorcycles show different clearance distributions in opposing passage, while spatial clearance and crossing-time separation offer complementary views.</p>
-            <p>The 3,090 crossing intervals comprise <strong>2,801 with conflict-region occupancy evidence and 289 with geometric path evidence only</strong>. PET uses the occupancy-supported group; path-only crossings retain their spatial and motion evidence. The descriptive profiles support behavior and participant stratification rather than a single universal risk threshold.</p>
+        <section id="validation">
+            <h2>Trajectory Construction and Validation</h2>
+            <p>Drone recordings are registered, road users are detected and tracked, and the resulting trajectories are reviewed against video and aligned with site maps. Accuracy was assessed against an instrumented car's onboard inertial navigation system in six trials. Mean per-trial planar position RMSE was 0.114 m; speed RMSE was 0.108 m/s and heading RMSE was 0.751°. These results describe the six validation trials, not class-wise accuracy for every recorded trajectory.</p>
+            <div class="figure"><a href="img/manuscript_20261206/10_validation_curves_compact.png"><img src="img/manuscript_20261206/10_validation_curves_compact.png" alt="Vehicle trajectory validation against onboard inertial navigation measurements" loading="lazy"></a><p class="figure-caption">Trajectory validation against the onboard inertial navigation system, including representative trials and aggregate errors across six trials.</p></div>
         </section>
-        <section>
-            <h2>Inventory Statistics</h2>
-            <div class="figure"><a href="img/manuscript_20261110/dataset_profile.png"><img src="img/manuscript_20261110/dataset_profile.png" alt="Seven-category retained VRUD counts, mean native track speeds, and reported category shares across reference datasets" loading="lazy"></a><p class="figure-caption">The three-site inventory contains 30,554 trajectories passing the rounded 2 m travel rule, including 22,733 VRUs (74.40%). Each retained trajectory has equal weight in the native track-speed average, including waiting. External datasets retain their original reported cohorts and movement filters, so the category comparison is not a controlled density estimate. Open the image for full-resolution inspection.</p></div>
-        </section>
-        <section>
-            <h2>Trajectory Prediction and Scenario Diagnosis</h2>
-            <p>A map-free Trajectron++ benchmark compares training on VRUD, SinD, INTERACTION, and joint-source data. Additional conditions use the focal trajectory alone, the nearest surrounding participant, or only Sites A and B for training. Seven training conditions use three random seeds (21 fitted models); the main cross-dataset comparison comprises 45 evaluation runs.</p>
-            <p>A common map-free Trajectron++ protocol assigns 13,312 class-balanced training targets per condition and predicts 3 s from 1 s of observations. On the held-out Site C date, VRUD training achieves class-macro minADE@6 of 0.367 ± 0.011 m, compared with 0.486 ± 0.002 m for SinD training and 0.721 ± 0.012 m for INTERACTION training. CAR and pooled pedestrian/bicycle targets receive equal macro weight. Sites A+B-only training gives 0.463 ± 0.008 m on the same test windows. Full context reduces CAR minADE@6 from 0.566 to 0.525 m. Linking the complete behavior library identifies 2,023 CAR windows; 1,940 have at least one quality-eligible detailed relation, and 1,862 satisfy the stricter pooled safety-surrogate checks. Pedestrian crossing contributes 679 clean windows across 25 recordings; side-neighbor and completed opposing-passage relations contribute 318/24 and 68/19 windows/recordings. These relation groups may overlap. Results describe one predictor and one held-out VRUD date. All ± values denote sample standard deviation across three training seeds.</p>
-            <div class="figure"><a href="img/manuscript_20261110/prediction_overview.png"><img src="img/manuscript_20261110/prediction_overview.png" alt="Updated cross-dataset trajectory prediction comparison" loading="lazy"></a><p class="figure-caption">Matched-budget pure-source forecasting with the same map-free predictor. Rows indicate training source and columns indicate test source. Panels (a)–(c) show CAR, pooled pedestrian/bicycle (PB), and class-macro minADE@6; (d)–(f) show minFDE@6. Macro averages weight CAR and PB equally. Cells report the mean ± standard deviation across three training seeds in meters; bold marks the lowest displayed mean within each test column. INT. denotes INTERACTION. Color scales are separate for each panel.</p></div>
-            <div class="figure"><a href="img/manuscript_20261110/prediction_evidence.png"><img src="img/manuscript_20261110/prediction_evidence.png" alt="Updated neighboring-trajectory and held-out-location prediction evidence" loading="lazy"></a><p class="figure-caption">Neighbor context, site transfer, and joint training. (a,b) CAR and PB input ablations on the held-out Site C date. (c) Nearest-one minus full-context minADE@6 by the number of pedestrians, bicycles, tricycles, and motorcycles within 10 m at forecast origin: 0–2, 3–5, or at least 6. These counts describe proximity, rather than behavior relations. (d) Training-site coverage on identical test targets. (e) SinD- or INTERACTION-trained minus Sites A+B-trained errors at the excluded Site C. (f) Common-speed target retention. (g,h) Joint versus own-source models. (i) Equal-domain average class-macro minADE@6. Point bars show three-seed standard deviation; intervals in (c,e) are paired 95% recording-cluster intervals. Positive differences favor full context in (c) and Sites A+B training in (e).</p></div>
-            <div class="figure"><a href="img/manuscript_20261110/prediction_strata.png?v=f45e21eed6f3"><img src="img/manuscript_20261110/prediction_strata.png?v=f45e21eed6f3" alt="Updated behavior- and safety-surrogate-stratified car prediction errors" loading="lazy"></a><p class="figure-caption">CAR forecasting linked to the complete behavior library on the held-out Site C date. (a) Errors by behavior, VRU counterpart, and training source; P/B/T/M denote pedestrian/bicycle/tricycle/motorcycle, and V/S/I denote VRUD/SinD/INTERACTION. Pedestrian crossing, side-neighbor, and completed opposing passage retain 679/25, 318/24, and 68/19 windows/recordings. Means require at least 30 windows from five recordings. Gray cells show n=0 for no linked window in this test cohort, n&lt;30 for insufficient windows, or r&lt;5 for insufficient recordings. (b,c) VRUD-trained full-context, focal-only, and nearest-one errors by TTC and clearance, with three-seed standard deviation. (d) Nearest-one minus full-context minADE@6 by the maximum number of simultaneous VRU behavior counterparts; intervals are paired 95% recording-cluster intervals. (e) TTC references of 1, 1.5, and 2 s. TTC uses a 5 s extrapolated body-contact horizon. Strata describe the realized forecast interval, may overlap, and are excluded from predictor inputs.</p></div>
-        </section>
-        <section>
-            <h2>Data Validation</h2>
-            <p>A separate controlled vehicle-following experiment compares extracted relative distance and target velocity with RT inertial navigation references. These curves describe that experiment; they do not constitute class-wise quality estimates for every trajectory in the inventory.</p>
-            <div class="figure-row">
-                <div class="figure">
-                    <img src="img/test1.jpg" alt="Relative distance validation" width="100%">
-                    <p class="figure-caption">Relative distance: drone vs. RT inertial navigation</p>
-                </div>
-                <div class="figure">
-                    <img src="img/test2.jpg" alt="Velocity validation" width="100%">
-                    <p class="figure-caption">Soft target vehicle velocity (Vx) comparison</p>
-                </div>
-                <div class="figure">
-                    <img src="img/test3.png" alt="Experimental setup" width="100%">
-                    <p class="figure-caption">Experimental setup with RT inertial navigation equipment</p>
-                </div>
+        <section id="scenarios">
+            <h2>Ego-Centered Interaction Scenarios</h2>
+            <p>Each continuously observed motor vehicle is an ego vehicle. Its episode links surrounding participants, the timing of their interactions, road geometry and estimated visibility. The library represents interactions such as following a motorcycle, encountering a crossing pedestrian, and traveling alongside a pedestrian or rider, including cases where multiple relations occur together.</p>
+            <div class="stats-grid">
+                <div class="stat-card"><div class="number">10,636</div><div class="label">Continuous motor-vehicle episodes</div></div>
+                <div class="stat-card"><div class="number">186,073</div><div class="label">Interaction events in 9,870 episodes</div></div>
+                <div class="stat-card"><div class="number">267,777</div><div class="label">Qualifying combination intervals</div></div>
+                <div class="stat-card"><div class="number">1,285</div><div class="label">Distinct observed combinations</div></div>
             </div>
+            <p>A combination interval preserves the ego's classified state and the set of active target-specific relations. The 267,777 intervals come from 9,589 episodes and are not counts of independent trips. Modeled visibility uses a geometric field of view and sight-line tests against mapped buildings and motor-vehicle footprints; it is an estimate rather than a synchronized vehicle-sensor measurement.</p>
+            <div class="figure"><a href="img/manuscript_20261206/12_scene_flow_panel_type.png"><img src="img/manuscript_20261206/12_scene_flow_panel_type.png" alt="Concurrent interactions and visibility in ego-centered scenarios" loading="lazy"></a><p class="figure-caption">Observed combinations of ego state, relations, participant composition and modeled visibility, with an example of concurrent interactions.</p></div>
+            <div class="figure"><a href="img/manuscript_20261206/13_visibility_panel_type.png"><img src="img/manuscript_20261206/13_visibility_panel_type.png" alt="Example of a crossing pedestrian occluded in an ego vehicle's modeled view" loading="lazy"></a><p class="figure-caption">Geometric visibility example: a crossing pedestrian is initially occluded by other vehicles in the modeled view.</p></div>
+        </section>
+        <section id="forecasting">
+            <h2>Trajectory Forecasting</h2>
+            <p>VRUD complements SinD and INTERACTION with dense encounters under limited modeled visibility. Using a common protocol, 52,014 VRUD test windows satisfy both conditions: at least six neighboring VRUs reaching 0.5 m/s during observation and fewer than one quarter of neighbors visible at forecast origin. Windows may overlap. With recordings or cases weighted equally, these conditions account for 47.11% of the VRUD test set, 4.12% of SinD and 0.027% of INTERACTION.</p>
+            <p>Trajectron++ and HiVT-64 predict 2 s of ego-vehicle motion from 2 s of observations at 10 Hz. Both models trained on either external dataset made larger errors on held-out VRUD recordings than on their source test sets. At a fixed total training size, replacing the additional 20% of base-source data with VRUD reduced minADE@6 on held-out VRUD by 43.0–86.8% across the four model–dataset comparisons. These comparisons use visible-neighbor inputs at test time; responses to restricting neighbor observations differed between predictors.</p>
+            <div class="figure"><a href="img/manuscript_20261206/17_coverage_panel_type.png"><img src="img/manuscript_20261206/17_coverage_panel_type.png" alt="Dataset coverage of dense VRU encounters and limited modeled visibility" loading="lazy"></a><p class="figure-caption">Coverage of dense encounters and limited modeled visibility under a common comparison protocol.</p></div>
+            <div class="figure"><a href="img/manuscript_20261206/19_forecast_panel_type.png"><img src="img/manuscript_20261206/19_forecast_panel_type.png" alt="Forecast error changes when neighbor observations are restricted by modeled visibility" loading="lazy"></a><p class="figure-caption">Paired changes in forecast errors when full-neighbor input is restricted to visible observations. Positive differences indicate larger errors with visible input.</p></div>
+        </section>
+        <section id="driving-evaluation">
+            <h2>Scenario-Based Driving Model Evaluation</h2>
+            <p>VRUD-derived crossings provide test cases for constrained approaches. The study replays 175 crossing windows from 94 recordings with current geometric visibility. The IDM and PDM-Closed both cleared before first contact in 70 of 110 clear-approach windows (63.6%) and 18 of 65 occupied-approach windows (27.7%). Other road users follow their recorded trajectories during replay, so they do not respond to the simulated vehicle.</p>
+            <div class="figure"><a href="img/manuscript_20261206/20_crossing_panel_type.png"><img src="img/manuscript_20261206/20_crossing_panel_type.png" alt="Crossing examples and driving model passage outcomes by approach occupancy" loading="lazy"></a><p class="figure-caption">Crossing examples and passage before first contact under current geometric visibility. The counts describe the selected replay cohort.</p></div>
         </section>
         <section id="resources">
             <h2>Resource and Version Information</h2>
-            <p>The manuscript's research material contains the following components. A request should identify the <strong>three-site inventory dated 10 November 2026</strong> and the components needed. The application response specifies the available package version and permitted use; this page does not imply that a new raw-data release has already been uploaded.</p>
+            <p>The following components describe the four-site research inventory in the current manuscript. To request access, identify the four-site version and the components needed. The application response confirms which version and materials are available; this page does not imply that the complete research inventory has already been released.</p>
             <div class="table-scroll"><table><thead><tr><th>Component</th><th>Contents and interpretation</th></tr></thead><tbody>
-                <tr><td>Trajectories and attributes</td><td>Recording-local participant IDs, observed frames, positions in meters, heading in radians, footprint dimensions, recorded motion, and seven-category labels; gaps remain explicit.</td></tr>
-                <tr><td>Registered maps</td><td>OpenDRIVE maps for Sites A, B, and C in calibrated local frames; geographic east–north orientation is not assumed.</td></tr>
-                <tr><td>Behavior and SSM records</td><td>Selected motor-vehicle ego, multiple associated participants, behavior intervals, common-observation series, applicable metrics, missing and invalid states.</td></tr>
-                <tr><td>Evaluation records</td><td>Eligibility rules, frozen prediction splits, model/seed results, behavior-linked test indices, and same-source trajectory alignment records.</td></tr>
+                <tr><td>Trajectories and attributes</td><td>Recording-local participant identities, observed frames, positions, headings, dimensions, motion and seven-category labels; gaps remain explicit.</td></tr>
+                <tr><td>Registered road maps</td><td>Site-local road geometry for Sites A, B, C and D.</td></tr>
+                <tr><td>Interaction and visibility</td><td>Ego-centered interaction events and combination intervals, with geometrically estimated visibility.</td></tr>
+                <tr><td>Evaluation</td><td>Forecasting and crossing-replay cohorts, protocols and results as described in the current manuscript.</td></tr>
             </tbody></table></div>
-            <p><a href="dataset_inventory_20261110.json?v=83a09e44da50">Read the machine-readable inventory description</a>. Research access remains subject to the terms stated in the application and the supplied package.</p>
+            <p><a href="dataset_inventory_20261206.json">Read the machine-readable research inventory</a>. Research access remains subject to the application response and supplied package.</p>
         </section>
         <div class="cta-section"><h2>Request Dataset Access</h2><p>Apply through the laboratory application page below.</p><a href="https://lab.autozyx.com/vrud.zh.html" class="badge">Open the access request form</a></div>
         <section id="data-access">
             <h2>Data Access Application</h2>
             <p>Apply through the laboratory application page. GitHub issues are no longer a data-request channel. After review, the response provides the download instructions, extraction code, and the <a href="https://github.com/zzi4/vrud-viewer">vrud-viewer</a> inspection toolkit.</p>
             <a href="https://lab.autozyx.com/vrud.zh.html" class="download-btn">Open the laboratory application page</a>
-            <p>The application page describes the distributed release. For the three-site manuscript analysis, specify the research inventory date and requested components so that the response can confirm the corresponding version and availability.</p>
+            <p>The application page describes the distributed release. For the four-site manuscript analysis, specify the research inventory and requested components so that the response can confirm the corresponding version and availability.</p>
         </section>
 
         <section>
@@ -546,7 +558,7 @@
 
         <section>
             <h2>Citation</h2>
-            <p>The following citation identifies the VRUD preprint. The research inventory summarized on this page reflects the manuscript update dated 10 November 2026.</p>
+            <p>The following citation identifies the earlier VRUD preprint and its original author list. The four-site research inventory on this page reflects the current manuscript, which differs from that preprint.</p>
             <pre style="background: var(--bg-card); border: 1px solid var(--border); border-radius: 10px; padding: 1.5rem; font-size: 0.85rem; color: var(--text-secondary); overflow-x: auto; line-height: 1.6; font-family: 'Courier New', monospace; text-align: left;">@misc{wang2026vruddronedatasetcomplex,
       title={VRUD: A Drone Dataset for Complex Vehicle-VRU Interactions within Mixed Traffic},
       author={Ziyu Wang and Hongrui Kou and Cheng Wang and Ruochen Li and Hubert P. H. Shum and Amir Atapour-Abarghouei and Yuxin Zhang},
@@ -560,7 +572,7 @@
     </main>
 
     <footer>
-        <p>VRUD · Vehicle-Vulnerable Road User Interaction Dataset · Jilin University · Heriot-Watt University · Durham University</p>
+        <p>VRUD · Vehicle-Vulnerable Road User Interaction Dataset · Jilin University · Heriot-Watt University · Durham University · Tongji University</p>
         <p style="margin-top: 0.5rem; font-size: 0.8rem;">© 2026 · For research use in autonomous driving and VRU interaction studies.</p>
     </footer>
 </body>
